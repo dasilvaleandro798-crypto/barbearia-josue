@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<meta name="theme-color" content="#1a6fc4"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Barbearia Josue"/>
+<link rel="manifest" href="manifest.json"/>
+<title>Barbearia do Josue</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--blue:#1a6fc4;--bd:#0f4f96;--bl:#e8f2fd;--bm:#cce0f8;--gold:#c9a84c;--gl:#f5e9c8;--green:#16a34a;--greenl:#dcfce7;--red:#dc2626;--redl:#fee2e2;--ow:#f7f9fc;--g1:#eef1f6;--g2:#d8dde8;--g5:#8892a4;--g7:#4a5568;--dark:#1a202c;--r:16px;--rs:10px;--sh:0 4px 24px rgba(26,111,196,.10);--shl:0 8px 40px rgba(26,111,196,.18)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--ow);color:var(--dark);min-height:100vh;max-width:430px;margin:0 auto;overflow-x:hidden}
+#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,var(--bd),var(--blue));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+#splash.hidden{opacity:0;pointer-events:none}
+.si{font-size:64px;animation:bi .6s ease}
+.st{font-family:'Playfair Display',serif;font-size:26px;color:#fff;text-align:center}
+.ss{font-size:13px;color:rgba(255,255,255,.7)}
+.sb{width:40px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.sbf{height:100%;width:0;background:#fff;border-radius:4px;animation:ld 1.6s ease forwards}
+@keyframes ld{to{width:100%}}@keyframes bi{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.header{background:linear-gradient(135deg,var(--bd),var(--blue));padding:48px 24px 32px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.header::after{content:'';position:absolute;bottom:-60px;left:-30px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.lw{display:flex;align-items:center;gap:12px}
+.li{width:48px;height:48px;background:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(201,168,76,.4);cursor:pointer;user-select:none}
+.lt h1{font-family:'Playfair Display',serif;font-size:18px;color:#fff;line-height:1.1}
+.lt span{font-size:11px;color:rgba(255,255,255,.7);font-weight:300;letter-spacing:1.5px;text-transform:uppercase}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-size:11px;color:#fff;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.htag{font-size:13px;color:rgba(255,255,255,.75);font-weight:300}
+.nav{background:#fff;display:flex;border-bottom:2px solid var(--g1);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nb{flex:1;padding:14px 4px;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--g5);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .2s;position:relative}
+.ni{font-size:20px}
+.nb.active{color:var(--blue)}
+.nb.active::after{content:'';position:absolute;bottom:-2px;left:20%;right:20%;height:3px;border-radius:2px;background:var(--blue)}
+.sec{display:none;padding:20px 16px 100px;animation:fi .3s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.stt{font-family:'Playfair Display',serif;font-size:18px;color:var(--dark);margin-bottom:14px}
+.wc{background:linear-gradient(135deg,var(--bl),var(--bm));border:1px solid var(--bm);border-radius:var(--r);padding:20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.wci{font-size:36px}
+.wc h2{font-family:'Playfair Display',serif;font-size:17px;color:var(--bd)}
+.wc p{font-size:12px;color:var(--g7);margin-top:2px;line-height:1.5}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.ic{background:#fff;border-radius:var(--rs);padding:16px;box-shadow:var(--sh);text-align:center}
+.ici{font-size:26px;margin-bottom:6px}
+.ic h3{font-size:11px;color:var(--g5);text-transform:uppercase;letter-spacing:.8px}
+.ic p{font-size:13px;font-weight:600;color:var(--dark);margin-top:4px}
+.qb{width:100%;background:linear-gradient(135deg,var(--bd),var(--blue));color:#fff;border:none;border-radius:var(--r);padding:18px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--shl);transition:transform .15s;margin-bottom:20px}
+.qb:active{transform:scale(.98)}
+.svc{background:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px}
+.svci{width:50px;height:50px;flex-shrink:0;background:var(--bl);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.svci2{flex:1}
+.svci2 h3{font-size:15px;font-weight:600;color:var(--dark)}
+.svci2 p{font-size:12px;color:var(--g5);margin-top:2px}
+.svcp{text-align:right}
+.svcp .pr{font-family:'Playfair Display',serif;font-size:18px;color:var(--blue);font-weight:700}
+.svcp .dr{font-size:11px;color:var(--g5);display:block;margin-top:2px}
+.bsb{margin-top:6px;background:var(--bl);color:var(--blue);border:none;border-radius:8px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.gi{font-size:13px;color:var(--g5);margin-bottom:16px;line-height:1.6}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.gitem{border-radius:var(--rs);aspect-ratio:1;background:var(--bl);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:2px solid var(--bm);cursor:pointer;transition:transform .15s;position:relative}
+.gitem:active{transform:scale(.97)}
+.ge{font-size:40px}
+.gl2{font-size:12px;font-weight:500;color:var(--bd);text-align:center;padding:0 8px}
+.gbg{position:absolute;top:8px;right:8px;background:var(--gold);color:#fff;font-size:9px;font-weight:700;padding:3px 7px;border-radius:6px;text-transform:uppercase}
+.bs{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.sh2{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sn{width:28px;height:28px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.sh2 h3{font-size:14px;font-weight:600;color:var(--dark)}
+.fl{font-size:12px;font-weight:500;color:var(--g7);margin-bottom:6px;display:block}
+.fi2{width:100%;background:var(--ow);border:1.5px solid var(--g2);border-radius:var(--rs);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);outline:none;transition:border-color .2s;margin-bottom:14px}
+.fi2:focus{border-color:var(--blue);background:#fff}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.ssb{background:var(--ow);border:1.5px solid var(--g2);border-radius:var(--rs);padding:10px 8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--g7);cursor:pointer;text-align:center;transition:all .15s}
+.ssb.sel{background:var(--bl);border-color:var(--blue);color:var(--blue);font-weight:600}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tb{background:var(--ow);border:1.5px solid var(--g2);border-radius:var(--rs);padding:10px 4px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--g7);cursor:pointer;text-align:center;transition:all .15s}
+.tb.sel{background:var(--bl);border-color:var(--blue);color:var(--blue);font-weight:600}
+.tb.occ{background:var(--g1);color:var(--g2);cursor:not-allowed;text-decoration:line-through;font-size:11px}
+.cb{width:100%;background:linear-gradient(135deg,var(--bd),var(--blue));color:#fff;border:none;border-radius:var(--r);padding:16px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shl);transition:transform .15s;margin-top:16px}
+.cb:active{transform:scale(.98)}
+.bh{background:linear-gradient(135deg,#1a202c,#2d3748);border-radius:var(--r);padding:20px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.bhi{font-size:36px}
+.bh h2{font-family:'Playfair Display',serif;font-size:18px;color:#fff}
+.bh p{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.sr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.sc{background:#fff;border-radius:var(--rs);padding:14px 10px;box-shadow:var(--sh);text-align:center}
+.sn2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--blue)}
+.sl{font-size:10px;color:var(--g5);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.dr2{display:flex;align-items:center;gap:10px;background:#fff;border-radius:var(--rs);padding:12px 14px;box-shadow:var(--sh);margin-bottom:16px}
+.dr2 label{font-size:11px;color:var(--g5);font-weight:500;white-space:nowrap}
+.dr2 input{flex:1;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--dark);outline:none}
+.fr{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+.fbt{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--g2);background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--g5);cursor:pointer;transition:all .15s;white-space:nowrap}
+.fbt.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.ac{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border-left:4px solid var(--blue)}
+.ac.confirmed{border-left-color:var(--green)}
+.ac.cancelled{border-left-color:var(--red);opacity:.6}
+.at{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.an{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.atm{font-family:'Playfair Display',serif;font-size:20px;color:var(--blue);font-weight:700}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.atg{background:var(--ow);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--g7)}
+.atg.s{background:var(--bl);color:var(--bd);font-weight:500}
+.aa{display:flex;gap:8px}
+.abt{flex:1;padding:9px;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:transform .15s}
+.abt:active{transform:scale(.97)}
+.abt.ok{background:var(--greenl);color:var(--green)}
+.abt.no{background:var(--redl);color:var(--red)}
+.abt.wa{background:#25d366;color:#fff}
+.abt.dl{background:var(--g1);color:var(--g7)}
+.sbg{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;display:inline-block}
+.sbg.pending{background:#fef3c7;color:#92400e}
+.sbg.confirmed{background:var(--greenl);color:var(--green)}
+.sbg.cancelled{background:var(--redl);color:var(--red)}
+.emp{text-align:center;padding:60px 20px;color:var(--g5)}
+.emp .ei{font-size:48px;margin-bottom:12px}
+.emp p{font-size:14px}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:24px}
+.ov.open{display:flex}
+.mo{background:#fff;border-radius:24px;padding:32px 24px;text-align:center;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:mi .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mi{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.mo .moi{font-size:56px;margin-bottom:12px}
+.mo h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--dark);margin-bottom:8px}
+.mo p{font-size:13px;color:var(--g5);line-height:1.6}
+.md{background:var(--bl);border-radius:12px;padding:14px;margin:16px 0;font-size:13px;color:var(--bd);font-weight:500;line-height:1.8;text-align:left}
+.mc{width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
+.fab{position:fixed;bottom:84px;right:16px;width:52px;height:52px;background:linear-gradient(135deg,var(--gold),#e8b84b);border-radius:50%;border:none;box-shadow:0 4px 16px rgba(201,168,76,.5);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:50;transition:transform .15s}
+.fab:active{transform:scale(.9)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:all .3s;z-index:300;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="splash"><div class="si">✂️</div><div class="st">Barbearia do Josue</div><div class="ss">Estilo & Precisao</div><div class="sb"><div class="sbf"></div></div></div>
+<div class="header">
+  <div class="ht">
+    <div class="lw">
+      <div class="li" id="logoTap" onclick="tapLogo()">✂️</div>
+      <div class="lt"><h1>Barbearia do Josue</h1><span>Estilo & Precisao</span></div>
+    </div>
+    <div class="badge"><span class="dot"></span>Aberto</div>
+  </div>
+  <p class="htag">Seg a Sab • 8h as 18h • Qualidade garantida</p>
+</div>
+<nav class="nav">
+  <button class="nb active" onclick="goTo('home',this)"><span class="ni">🏠</span>Inicio</button>
+  <button class="nb" onclick="goTo('services',this)"><span class="ni">💈</span>Servicos</button>
+  <button class="nb" onclick="goTo('gallery',this)"><span class="ni">📸</span>Galeria</button>
+  <button class="nb" onclick="goTo('booking',this)"><span class="ni">📅</span>Agendar</button>
+  <button class="nb" id="barberTab" style="display:none" onclick="goTo('barber',this)"><span class="ni">🔧</span>Painel</button>
+</nav>
+
+<!-- HOME -->
+<div class="sec active" id="home">
+  <div class="wc"><div class="wci">👋</div><div><h2>Bem-vindo!</h2><p>Agende seu horario com facilidade e chegue na hora certa.</p></div></div>
+  <div class="ig">
+    <div class="ic"><div class="ici">🕗</div><h3>Horario</h3><p>Seg-Sab<br>8h as 18h</p></div>
+    <div class="ic"><div class="ici">📍</div><h3>Local</h3><p>Sua cidade<br>nos aguarda</p></div>
+    <div class="ic"><div class="ici">⭐</div><h3>Avaliacao</h3><p>4.9 / 5<br>+200 clientes</p></div>
+    <div class="ic"><div class="ici">📋</div><h3>Agendamentos</h3><p id="homeCount">0 hoje</p></div>
+  </div>
+  <button class="qb" onclick="goTo('booking',document.querySelectorAll('.nb')[3])">📅 Agendar Horario Agora</button>
+  <p class="stt">Destaques</p>
+  <div class="svc"><div class="svci">💈</div><div class="svci2"><h3>Corte + Barba</h3><p>O combo mais pedido!</p></div><div class="svcp"><span class="pr">R$45</span><span class="dr">50 min</span></div></div>
+  <div class="svc"><div class="svci">👑</div><div class="svci2"><h3>Pacote VIP</h3><p>Corte + Barba + Hidratacao</p></div><div class="svcp"><span class="pr">R$70</span><span class="dr">80 min</span></div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec" id="services">
+  <p class="stt">Nossos Servicos</p>
+  <div class="svc"><div class="svci">✂️</div><div class="svci2"><h3>Corte de Cabelo</h3><p>Tesoura, maquina ou degrade</p><button class="bsb" onclick="pickSvc('Corte de Cabelo')">Agendar</button></div><div class="svcp"><span class="pr">R$25</span><span class="dr">30 min</span></div></div>
+  <div class="svc"><div class="svci">🪒</div><div class="svci2"><h3>Barba</h3><p>Aparar, modelar ou barbear</p><button class="bsb" onclick="pickSvc('Barba')">Agendar</button></div><div class="svcp"><span class="pr">R$20</span><span class="dr">20 min</span></div></div>
+  <div class="svc"><div class="svci">💈</div><div class="svci2"><h3>Corte + Barba</h3><p>O combo mais pedido!</p><button class="bsb" onclick="pickSvc('Corte + Barba')">Agendar</button></div><div class="svcp"><span class="pr">R$45</span><span class="dr">50 min</span></div></div>
+  <div class="svc"><div class="svci">✨</div><div class="svci2"><h3>Hidratacao</h3><p>Tratamento e nutricao capilar</p><button class="bsb" onclick="pickSvc('Hidratacao')">Agendar</button></div><div class="svcp"><span class="pr">R$35</span><span class="dr">30 min</span></div></div>
+  <div class="svc"><div class="svci">💆</div><div class="svci2"><h3>Sobrancelha</h3><p>Design e alinhamento</p><button class="bsb" onclick="pickSvc('Sobrancelha')">Agendar</button></div><div class="svcp"><span class="pr">R$15</span><span class="dr">15 min</span></div></div>
+  <div class="svc"><div class="svci">👑</div><div class="svci2"><h3>Pacote VIP</h3><p>Corte + Barba + Hidratacao</p><button class="bsb" onclick="pickSvc('Pacote VIP')">Agendar</button></div><div class="svcp"><span class="pr">R$70</span><span class="dr">80 min</span></div></div>
+</div>
+
+<!-- GALLERY -->
+<div class="sec" id="gallery">
+  <p class="stt">Galeria de Cortes</p>
+  <p class="gi">Inspire-se e escolha o estilo ideal para voce!</p>
+  <div class="gg">
+    <div class="gitem"><span class="gbg">Popular</span><span class="ge">💈</span><span class="gl2">Degrade Classico</span></div>
+    <div class="gitem"><span class="ge">✂️</span><span class="gl2">Pompadour</span></div>
+    <div class="gitem"><span class="gbg">Novo</span><span class="ge">⚡</span><span class="gl2">Undercut</span></div>
+    <div class="gitem"><span class="ge">🪒</span><span class="gl2">Barba Aparada</span></div>
+    <div class="gitem"><span class="ge">🌀</span><span class="gl2">Crespo Definido</span></div>
+    <div class="gitem"><span class="ge">🎖️</span><span class="gl2">Estilo Militar</span></div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="sec" id="booking">
+  <p class="stt">Agendar Horario</p>
+  <div class="bs">
+    <div class="sh2"><div class="sn">1</div><h3>Seus Dados</h3></div>
+    <label class="fl">Nome completo</label>
+    <input class="fi2" id="clientName" type="text" placeholder="Ex: Joao Silva"/>
+    <label class="fl">WhatsApp</label>
+    <input class="fi2" id="clientPhone" type="tel" placeholder="(00) 99999-9999"/>
+  </div>
+  <div class="bs">
+    <div class="sh2"><div class="sn">2</div><h3>Escolha o Servico</h3></div>
+    <div class="sg">
+      <button class="ssb" onclick="selSvc(this,'Corte de Cabelo')">✂️ Corte</button>
+      <button class="ssb" onclick="selSvc(this,'Barba')">🪒 Barba</button>
+      <button class="ssb" onclick="selSvc(this,'Corte + Barba')">💈 Corte+Barba</button>
+      <button class="ssb" onclick="selSvc(this,'Hidratacao')">✨ Hidratacao</button>
+      <button class="ssb" onclick="selSvc(this,'Sobrancelha')">💆 Sobrancelha</button>
+      <button class="ssb" onclick="selSvc(this,'Pacote VIP')">👑 VIP</button>
+    </div>
+  </div>
+  <div class="bs">
+    <div class="sh2"><div class="sn">3</div><h3>Data</h3></div>
+    <input class="fi2" id="bookingDate" type="date" onchange="renderTimes()" style="margin-bottom:0"/>
+  </div>
+  <div class="bs">
+    <div class="sh2"><div class="sn">4</div><h3>Horario Disponivel</h3></div>
+    <div class="tg" id="timeGrid"></div>
+  </div>
+  <button class="cb" onclick="confirmBooking()">✅ Confirmar Agendamento</button>
+</div>
+
+<!-- BARBER PANEL -->
+<div class="sec" id="barber">
+  <div class="bh"><div class="bhi">🔧</div><div><h2>Painel do Barbeiro</h2><p>Gerencie seus agendamentos</p></div></div>
+  <div class="sr">
+    <div class="sc"><div class="sn2" id="stTotal">0</div><div class="sl">Total</div></div>
+    <div class="sc"><div class="sn2" id="stConf" style="color:var(--green)">0</div><div class="sl">Confirmados</div></div>
+    <div class="sc"><div class="sn2" id="stPend" style="color:var(--gold)">0</div><div class="sl">Pendentes</div></div>
+  </div>
+  <div class="dr2"><label>📅 Data:</label><input type="date" id="barberDate" onchange="renderPanel()"/></div>
+  <div class="fr">
+    <button class="fbt active" onclick="setFilter('todos',this)">Todos</button>
+    <button class="fbt" onclick="setFilter('pending',this)">Pendentes</button>
+    <button class="fbt" onclick="setFilter('confirmed',this)">Confirmados</button>
+    <button class="fbt" onclick="setFilter('cancelled',this)">Cancelados</button>
+  </div>
+  <div id="apptList"></div>
+</div>
+
+<button class="fab" onclick="goTo('booking',document.querySelectorAll('.nb')[3])">📅</button>
+
+<div class="ov" id="modal">
+  <div class="mo">
+    <div class="moi">🎉</div>
+    <h2>Agendado com Sucesso!</h2>
+    <p>Seu horario foi reservado na Barbearia do Josue.</p>
+    <div class="md" id="modalDetail"></div>
+    <p style="font-size:12px;color:var(--g5);margin-bottom:16px;">Ate la! ✂️</p>
+    <button class="mc" onclick="closeModal()">Perfeito, obrigado!</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TIMES=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+let ss='',st='',cf='todos',tc=0,tt=null;
+const getA=()=>{try{return JSON.parse(localStorage.getItem('josue_appts')||'[]')}catch(e){return[]}};
+const saveA=l=>localStorage.setItem('josue_appts',JSON.stringify(l));
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('splash').classList.add('hidden'),1800);
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('bookingDate').min=today;
+  document.getElementById('bookingDate').value=today;
+  document.getElementById('barberDate').value=today;
+  renderTimes();updateHomeCount();
+});
+function goTo(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='barber')renderPanel();
+}
+function tapLogo(){
+  tc++;clearTimeout(tt);tt=setTimeout(()=>tc=0,2000);
+  if(tc>=5){tc=0;const tab=document.getElementById('barberTab');const show=tab.style.display==='none';tab.style.display=show?'flex':'none';showToast(show?'🔧 Painel ativado!':'🔒 Painel ocultado');if(show)goTo('barber',tab);}
+}
+function renderTimes(){
+  const date=document.getElementById('bookingDate').value;
+  const occ=getA().filter(a=>a.date===date&&a.status!=='cancelled').map(a=>a.time);
+  const grid=document.getElementById('timeGrid');grid.innerHTML='';st='';
+  TIMES.forEach(t=>{
+    const btn=document.createElement('button');btn.textContent=t;
+    if(occ.includes(t)){btn.className='tb occ';}
+    else{btn.className='tb';btn.onclick=()=>{document.querySelectorAll('.tb').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');st=t;};}
+    grid.appendChild(btn);
+  });
+}
+function selSvc(btn,name){document.querySelectorAll('.ssb').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');ss=name;}
+function pickSvc(name){ss=name;goTo('booking',document.querySelectorAll('.nb')[3]);setTimeout(()=>{document.querySelectorAll('.ssb').forEach(b=>b.classList.toggle('sel',b.textContent.includes(name.split(' ')[0])));},100);}
+function confirmBooking(){
+  const name=document.getElementById('clientName').value.trim();
+  const phone=document.getElementById('clientPhone').value.trim();
+  const date=document.getElementById('bookingDate').value;
+  if(!name)return showToast('⚠️ Informe seu nome');
+  if(!phone)return showToast('⚠️ Informe seu WhatsApp');
+  if(!ss)return showToast('⚠️ Escolha um servico');
+  if(!date)return showToast('⚠️ Escolha uma data');
+  if(!st)return showToast('⚠️ Escolha um horario');
+  const appts=getA();
+  if(appts.find(a=>a.date===date&&a.time===st&&a.status!=='cancelled')){renderTimes();return showToast('⚠️ Horario ocupado, escolha outro');}
+  appts.push({id:Date.now().toString(),name,phone,service:ss,date,time:st,status:'pending',createdAt:new Date().toISOString()});
+  saveA(appts);
+  const df=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('modalDetail').innerHTML='👤 <b>'+name+'</b><br>📱 '+phone+'<br>✂️ '+ss+'<br>📅 '+df+'<br>🕐 '+st;
+  document.getElementById('modal').classList.add('open');
+  updateHomeCount();
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('clientName').value='';document.getElementById('clientPhone').value='';
+  ss='';st='';document.querySelectorAll('.ssb').forEach(b=>b.classList.remove('sel'));
+  renderTimes();goTo('home',document.querySelectorAll('.nb')[0]);
+}
+function setFilter(f,btn){cf=f;document.querySelectorAll('.fbt').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderPanel();}
+function renderPanel(){
+  const date=document.getElementById('barberDate').value;
+  const all=getA().filter(a=>a.date===date);
+  document.getElementById('stTotal').textContent=all.length;
+  document.getElementById('stConf').textContent=all.filter(a=>a.status==='confirmed').length;
+  document.getElementById('stPend').textContent=all.filter(a=>a.status==='pending').length;
+  let list=cf==='todos'?all:all.filter(a=>a.status===cf);
+  list.sort((a,b)=>a.time.localeCompare(b.time));
+  const container=document.getElementById('apptList');
+  if(!list.length){container.innerHTML='<div class="emp"><div class="ei">📋</div><p>Nenhum agendamento para essa data.</p></div>';return;}
+  const lbl={pending:'Pendente',confirmed:'Confirmado',cancelled:'Cancelado'};
+  container.innerHTML='';
+  list.forEach(a=>{
+    const card=document.createElement('div');card.className='ac '+a.status;
+    card.innerHTML='<div class="at"><div><div class="an">'+a.name+'</div><span class="sbg '+a.status+'">'+lbl[a.status]+'</span></div><div class="atm">'+a.time+'</div></div>'
+      +'<div class="am"><span class="atg s">✂️ '+a.service+'</span><span class="atg">📱 '+a.phone+'</span></div>'
+      +'<div class="aa">'
+      +(a.status==='pending'?'<button class="abt ok" onclick="updS(\''+a.id+'\',\'confirmed\')">✅ Confirmar</button>':'')
+      +(a.status!=='cancelled'?'<button class="abt no" onclick="updS(\''+a.id+'\',\'cancelled\')">❌ Cancelar</button>':'')
+      +'<button class="abt wa" onclick="openWA(\''+a.phone+'\',\''+a.name+'\',\''+a.service+'\',\''+a.time+'\')">💬 WA</button>'
+      +'<button class="abt dl" onclick="delA(\''+a.id+'\')">🗑️</button>'
+      +'</div>';
+    container.appendChild(card);
+  });
+}
+function updS(id,status){const l=getA();const i=l.findIndex(a=>a.id===id);if(i>=0){l[i].status=status;saveA(l);}renderPanel();renderTimes();showToast(status==='confirmed'?'✅ Confirmado!':'❌ Cancelado');}
+function delA(id){if(!confirm('Excluir este agendamento?'))return;saveA(getA().filter(a=>a.id!==id));renderPanel();renderTimes();updateHomeCount();showToast('🗑️ Excluido');}
+function openWA(phone,name,service,time){const n=phone.replace(/\D/g,'');const msg=encodeURIComponent('Ola '+name+'! Lembrando do seu agendamento na Barbearia do Josue:\nServico: '+service+'\nHorario: '+time+'\nTe esperamos!');window.open('https://wa.me/55'+n+'?text='+msg,'_blank');}
+function updateHomeCount(){const today=new Date().toISOString().split('T')[0];const n=getA().filter(a=>a.date===today&&a.status!=='cancelled').length;document.getElementById('homeCount').textContent=n+' hoje';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
